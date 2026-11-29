@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia ❤️ | 29 de Mayo de 2021</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 45%, #fda4af 100%);
+      color: #334155;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* BURBUJAS DE CORAZONES */
+    #burbujas-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .burbuja-corazon {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(255, 182, 193, 0.25) 60%, rgba(225, 29, 72, 0.35) 100%);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.9), 0 6px 18px rgba(190, 18, 60, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: subirBurbuja linear forwards;
+    }
+    @keyframes subirBurbuja {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.95; }
+      50% { transform: translateY(-55vh) translateX(25px) scale(1); }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(-115vh) translateX(-20px) scale(1.12); opacity: 0; }
+    }
+
+    /* PANTALLA DE CLAVE SECRETA */
+    #pantalla-clave {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #881337 0%, #be123c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+    }
+    .caja-clave {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 2.5rem 2rem;
+      border-radius: 26px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+    .caja-clave h2 { color: #be123c; margin-bottom: 0.5rem; font-size: 1.65rem; }
+    .caja-clave p { color: #64748b; font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .caja-clave input {
+      width: 100%;
+      padding: 0.85rem;
+      border: 2px solid #fda4af;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .caja-clave input:focus { border-color: #be123c; }
+    .caja-clave button {
+      width: 100%;
+      padding: 0.95rem;
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #error-clave { color: #e11d48; font-size: 0.88rem; margin-top: 0.7rem; display: none; font-weight: 600; }
+
+    /* CONTENIDO PRINCIPAL */
+    #contenido {
+      display: none;
+      padding-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    header {
+      text-align: center;
+      padding: 3.5rem 1.5rem 1.2rem;
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+      color: #9f1239;
+      text-shadow: 0 4px 15px rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #881337;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* BARRA DE MÚSICA VISIBLE */
+    .music-bar {
+      max-width: 380px;
+      margin: 1.2rem auto 1.6rem;
+      padding: 0 1rem;
+      text-align: center;
+    }
+    .music-bar audio {
+      width: 100%;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.25);
+    }
+    #aviso-audio {
+      color: #be123c;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 0.6rem;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      display: none;
+    }
+
+    /* FECHA */
+    .fecha-unica {
+      max-width: 430px;
+      margin: 0 auto 1.5rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 25px rgba(190, 18, 60, 0.15);
+    }
+    .fecha-unica span {
+      display: block;
+      font-size: 0.85rem;
+      color: #64748b;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .fecha-unica strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #be123c;
+      margin-top: 0.2rem;
+    }
+
+    /* CONTADOR */
+    .contador-box {
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+      padding: 1.6rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(190, 18, 60, 0.15);
+    }
+    .contador-box h3 { color: #9f1239; font-size: 1.08rem; margin-bottom: 1rem; }
+    .tiempo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+    .tiempo-item {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      padding: 0.9rem 0.4rem;
+      border-radius: 16px;
+      border: 1px solid #fecdd3;
+    }
+    .tiempo-item strong { display: block; font-size: 1.7rem; color: #be123c; }
+    .tiempo-item span { font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: 700; }
+
+    /* GALERÍA EN FORMA DE CORAZÓN */
+    .galeria {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.4rem;
+    }
+    .corazon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .corazon-marco {
+      filter: drop-shadow(0 14px 22px rgba(190, 18, 60, 0.4));
+      animation: latido 3.2s infinite ease-in-out;
+      transition: transform 0.35s ease;
+      margin-bottom: 1rem;
+    }
+    .corazon-item:hover .corazon-marco {
+      animation: none;
+      transform: scale(1.1);
+    }
+    .corazon-foto {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      background: #fda4af;
+      clip-path: path("M 125 232 C 125 232 15 160 15 78 C 15 36 48 12 82 12 C 103 12 118 23 125 38 C 132 23 147 12 168 12 C 202 12 235 36 235 78 C 235 160 125 232 125 232 Z");
+    }
+    .corazon-item p {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.65rem 1.3rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      color: #881337;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.14);
+    }
+
+    /* DEDICATORIA */
+    .carta {
+      max-width: 700px;
+      margin: 3rem auto 0;
+      padding: 2.3rem;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(190, 18, 60, 0.16);
+    }
+    .carta h2 { color: #be123c; margin-bottom: 0.8rem; font-size: 1.7rem; }
+    .carta p { color: #475569; font-size: 1.06rem; }
+  </style>
+</head>
+<body>
+
+  <div id="burbujas-container"></div>
+
+  <!-- PANTALLA DE CLAVE -->
+  <div id="pantalla-clave">
+    <div class="caja-clave">
+      <h2>🔒 Solo para nosotras</h2>
+      <p>Ingresa nuestra fecha especial (día y mes en que nos hicimos novias) para entrar.</p>
+      <input type="password" id="input-clave" placeholder="Pista: 4 números..." onkeypress="if(event.key==='Enter') verificarClave()">
+      <button onclick="verificarClave()">Entrar ❤️</button>
+      <p id="error-clave">Clave incorrecta, inténtalo de nuevo 💕</p>
+    </div>
+  </div>
+
+  <!-- PÁGINA DE ANIVERSARIO -->
+  <div id="contenido">
+    <header>
+      <h1>Feliz Aniversario, Mi Amor ❤️</h1>
+      <p>Desde aquel 29 de mayo de 2021 cada día a tu lado es mi favorito.</p>
+    </header>
+
+    <!-- REPRODUCTOR DE TU ARCHIVO cancion.mp3 CON CONTROLES VISIBLES -->
+    <div class="music-bar">
+      <audio id="musica" controls loop preload="auto">
+        <source src="cancion.mp3" type="audio/mpeg">
+        <source src="cancion.m4a" type="audio/mp4">
+        <source src="cancion.ogg" type="audio/ogg">
+      </audio>
+      <p id="aviso-audio">⚠️ No se encontró el archivo <strong>cancion.mp3</strong> junto a index.html.</p>
+    </div>
+
+    <div style="padding: 0 1rem;">
+      <div class="fecha-unica">
+        <span>❤️ El día que nos hicimos novias</span>
+        <strong>29 de Mayo de 2021</strong>
+      </div>
+    </div>
+
+    <div style="padding: 0 1rem;">
+      <div class="contador-box">
+        <h3>⏳ Tiempo juntas como novias:</h3>
+        <div class="tiempo-grid">
+          <div class="tiempo-item"><strong id="dias">0</strong><span>Días</span></div>
+          <div class="tiempo-item"><strong id="horas">0</strong><span>Horas</span></div>
+          <div class="tiempo-item"><strong id="minutos">0</strong><span>Minutos</span></div>
+          <div class="tiempo-item"><strong id="segundos">0</strong><span>Segundos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="galeria">
+      <div class="corazon-item">
+        <div class="corazon-marco">
+          <img class="corazon-foto" src="fotos/foto1.jpg" alt="Recuerdo 1">
+        </div>
+        <p>Nuestro comienzo ✨</p>
+      </div>
+
+      <div class="corazon-item">
+        <div class="corazon-marco">
+          <img class="corazon-foto" src="fotos/foto2.jpg" alt="Recuerdo 2">
+        </div>
+        <p>Un día inolvidable ❤️</p>
+      </div>
+
+      <div class="corazon-item">
+        <div class="corazon-marco">
+          <img class="corazon-foto" src="fotos/foto3.jpg" alt="Recuerdo 3">
+        </div>
+        <p>Por toda una vida a tu lado 🥂</p>
+      </div>
+    </section>
+
+    <div style="padding: 0 1rem;">
+      <section class="carta">
+        <h2>Para ti, mi vida</h2>
+        <p>Desde aquel 29 de mayo de 2021 en que nos hicimos novias, cada día a tu lado ha sido el mejor regalo. Gracias por tu amor, tu compañía y por cada momento que seguimos construyendo juntas. ¡Te amo muchísimo!</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CLAVE_CORRECTA = "2905";
+    const FECHA_INICIO = new Date(2021, 4, 29);
+
+    function verificarClave() {
+      const ingresada = document.getElementById("input-clave").value;
+      if (ingresada === CLAVE_CORRECTA) {
+        document.getElementById("pantalla-clave").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+        const audio = document.getElementById("musica");
+        audio.play().catch(() => {});
+        setTimeout(() => {
+          if (audio.readyState === 0) {
+            document.getElementById("aviso-audio").style.display = "block";
+          }
+        }, 1500);
+      } else {
+        document.getElementById("error-clave").style.display = "block";
+      }
+    }
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = ahora - FECHA_INICIO;
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById("dias").textContent = dias >= 0 ? dias : 0;
+      document.getElementById("horas").textContent = horas >= 0 ? horas : 0;
+      document.getElementById("minutos").textContent = minutos >= 0 ? minutos : 0;
+      document.getElementById("segundos").textContent = segundos >= 0 ? segundos : 0;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    const corazones = ["❤️", "💖", "💕", "💗", "💓"];
+    const contenedorBurbujas = document.getElementById("burbujas-container");
+
+    function crearBurbujaCorazon() {
+      const burbuja = document.createElement("div");
+      burbuja.className = "burbuja-corazon";
+      const tamano = Math.floor(Math.random() * 34) + 28;
+      const izquierda = Math.random() * 100;
+      const duracion = Math.random() * 5 + 6;
+
+      burbuja.style.width = tamano + "px";
+      burbuja.style.height = tamano + "px";
+      burbuja.style.left = izquierda + "vw";
+      burbuja.style.fontSize = Math.floor(tamano * 0.52) + "px";
+      burbuja.style.animationDuration = duracion + "s";
+      burbuja.textContent = corazones[Math.floor(Math.random() * corazones.length)];
+
+      contenedorBurbujas.appendChild(burbuja);
+      setTimeout(() => burbuja.remove(), duracion * 1000);
+    }
+
+    setInterval(crearBurbujaCorazon, 420);
+  </script>
+
+</body>
+</html>
